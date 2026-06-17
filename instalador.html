@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MazyOS — Formulário de Instalação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary-color: #0d9488;
+            --primary-hover: #14b8a6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-glow: rgba(13, 148, 136, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(13, 148, 136, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 50px var(--accent-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2dd4bf, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .step-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #2dd4bf, #6366f1);
+            z-index: 2;
+            transform: translateY(-50%);
+            transition: width 0.4s ease;
+        }
+
+        .step-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 2px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            z-index: 3;
+            position: relative;
+        }
+
+        .step-dot.active {
+            border-color: #2dd4bf;
+            color: #2dd4bf;
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.4);
+            background: var(--bg-color);
+        }
+
+        .step-dot.completed {
+            border-color: #6366f1;
+            color: #f8fafc;
+            background: #6366f1;
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .form-group label span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 400;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: var(--primary-hover);
+            box-shadow: 0 0 10px rgba(20, 184, 166, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .profile-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .profile-card:hover {
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .profile-card.selected {
+            border-color: var(--primary-hover);
+            background: rgba(13, 148, 136, 0.1);
+            box-shadow: 0 0 20px rgba(13, 148, 136, 0.2);
+        }
+
+        .profile-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .profile-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: white;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .results-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-muted);
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: #2dd4bf;
+            background: rgba(13, 148, 136, 0.1);
+            border-color: #2dd4bf;
+            box-shadow: 0 0 10px rgba(13, 148, 136, 0.15);
+        }
+
+        .code-box {
+            position: relative;
+            background: #090d16;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .code-box pre {
+            font-family: 'Courier New', Courier, monospace;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .success-toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #10b981;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 100;
+            font-weight: 600;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .help-text {
+            background: rgba(13, 148, 136, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #ccd6f6;
+        }
+
+        /* Otimizações para Telas Mobile */
+        @media (max-width: 640px) {
+            body {
+                padding: 0.75rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+                border-radius: 16px;
+            }
+            .header {
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .header p {
+                font-size: 0.95rem;
+            }
+            .step-progress {
+                margin-bottom: 2rem;
+            }
+            .profile-options {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .code-box {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+            .code-box pre {
+                font-size: 0.8rem;
+            }
+            .btn-container {
+                margin-top: 1.5rem;
+                padding-top: 1rem;
+            }
+            .btn {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="form-container">
+        <div class="header">
+            <h1>MazyOS — Setup do Negócio</h1>
+            <p>Responda às perguntas para gerar os arquivos de contexto perfeitos para a sua clínica.</p>
+        </div>
+
+        <div class="step-progress">
+            <div class="progress-bar" id="progress-bar"></div>
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-dot" data-step="4">4</div>
+        </div>
+
+        <!-- Passo 1: Perfil -->
+        <div class="step-content active" id="step-1">
+            <div class="help-text">
+                O perfil do negócio define qual template básico de regras o sistema usará para orientar suas decisões e a organização de pastas.
+            </div>
+            <div class="form-group">
+                <label>Selecione o perfil do seu negócio:</label>
+                <div class="profile-options">
+                    <div class="profile-card selected" onclick="selectProfile('solopreneur', this)">
+                        <h3>Criador Solo / Autônomo</h3>
+                        <p>Uma pessoa só. Foco na sua marca pessoal, rotinas próprias e atração direta de clientes.</p>
+                    </div>
+                    <div class="profile-card" onclick="selectProfile('freelancer', this)">
+                        <h3>Freelancer</h3>
+                        <p>Presta serviços para múltiplos clientes e organiza o trabalho focado em entregas por projeto.</p>
+                    </div>
+                    <div class="profile-card" onclick="selectProfile('agencia', this)">
+                        <h3>Agência / Consultoria</h3>
+                        <p>Equipe pequena entregando para múltiplos clientes corporativos ou de varejo.</p>
+                    </div>
+                    <div class="profile-card" onclick="selectProfile('empresa', this)">
+                        <h3>Empresa</h3>
+                        <p>Negócio estruturado com colaboradores e setores distintos (comercial, atendimento, marketing).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 2: Negócio & Equipe -->
+        <div class="step-content" id="step-2">
+            <div class="form-group">
+                <label for="biz-name">Nome do seu Negócio / Marca Pessoal
+                    <span>Como você quer ser chamado pelo sistema ou como chama a sua clínica.</span>
+                </label>
+                <input type="text" id="biz-name" value="Clínica Odontológica Sarah Dantas">
+            </div>
+
+            <div class="form-group">
+                <label for="biz-deliver">O que o negócio entrega?
+                    <span>Em uma frase curta e sem rodeios, como se explicasse para o seu vizinho.</span>
+                </label>
+                <textarea id="biz-deliver" rows="2">Clínica para serviços odontológicos, como canal, restauração, limpeza e endodontia.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="biz-clients">Quem paga as contas? (Perfil de Cliente Real)
+                    <span>Descreva quem é o seu cliente que mais gera receita ou que você atende com frequência (evite termos abstratos).</span>
+                </label>
+                <textarea id="biz-clients" rows="3">Pacientes locais que buscam alívio para dores odontológicas agudas (urgências de canal/endodontia) e procedimentos preventivos (limpezas, restaurações).</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="biz-team">Estrutura da Equipe
+                    <span>Quem faz o quê no dia a dia? Ex: Eu e um assistente, ou equipe de 3 pessoas.</span>
+                </label>
+                <textarea id="biz-team" rows="2">Dra. Sarah Dantas (Dentista) e uma auxiliar de saúde bucal (ASB).</textarea>
+            </div>
+        </div>
+
+        <!-- Passo 3: Tom de Voz e Regras -->
+        <div class="step-content" id="step-3">
+            <div class="form-group">
+                <label for="voice-style">Descreva o seu Estilo de Comunicação
+                    <span>Como você fala com seus pacientes? (ex: humanizado, acolhedor, formal, divertido).</span>
+                </label>
+                <textarea id="voice-style" rows="3">O atendimento é feito de forma humanizada, cordial e sem muitos termos técnicos, mais voltado a identificar a necessidade do paciente e agendar o atendimento.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="voice-avoid">O que dá "ranço" na escrita e deve ser evitado?
+                    <span>Jargões corporativos, termos falsos, excesso de emojis, etc.</span>
+                </label>
+                <textarea id="voice-avoid" rows="2">Jargões artificiais como 'vamos juntos', termos comerciais forçados e excesso de emojis.</textarea>
+            </div>
+        </div>
+
+        <!-- Passo 4: Foco & Identidade -->
+        <div class="step-content" id="step-4">
+            <div class="form-group">
+                <label for="strategy-bottleneck">Qual o maior gargalo atual do negócio?
+                    <span>O que impede o seu negócio de crescer hoje?</span>
+                </label>
+                <textarea id="strategy-bottleneck" rows="2">Divulgação, presença em canais digitais e agendamentos de consultas.</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="strategy-pain">Se eu pudesse tirar UMA tarefa repetitiva das suas costas, qual seria?
+                    <span>Deixe em branco se preferir mapear isso depois.</span>
+                </label>
+                <textarea id="strategy-pain" rows="2" placeholder="Ex: Criar artes para redes sociais, responder chats de triagem..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="brand-colors">Cores Principais da Marca (Opcional)
+                    <span>Ex: Azul e Dourado (#003366, #D4AF37).</span>
+                </label>
+                <input type="text" id="brand-colors" placeholder="Ex: Azul turquesa e cinza clínico">
+            </div>
+
+            <div class="form-group">
+                <label for="brand-fonts">Tipografia / Fontes (Opcional)
+                    <span>Ex: Montserrat, Inter.</span>
+                </label>
+                <input type="text" id="brand-fonts" placeholder="Ex: Outfit, Inter">
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-secondary" id="btn-back" onclick="changeStep(-1)" style="visibility: hidden;">Voltar</button>
+            <button class="btn btn-primary" id="btn-next" onclick="changeStep(1)">Avançar</button>
+        </div>
+    </div>
+
+    <!-- Resultados -->
+    <div class="container results-container" id="results-container">
+        <div class="header">
+            <h1>Seus Arquivos do MazyOS</h1>
+            <p>Aqui estão os arquivos markdown estruturados. Copie o conteúdo para os respectivos arquivos no projeto.</p>
+        </div>
+
+        <div class="results-tabs">
+            <button class="tab-btn active" onclick="showTab('tab-empresa', this)">Empresa</button>
+            <button class="tab-btn" onclick="showTab('tab-preferencias', this)">Preferências</button>
+            <button class="tab-btn" onclick="showTab('tab-estrategia', this)">Estratégia</button>
+            <button class="tab-btn" onclick="showTab('tab-design', this)">Design Guide</button>
+            <button class="tab-btn" onclick="showTab('tab-claude', this)">CLAUDE.md</button>
+        </div>
+
+        <div id="tab-empresa" class="tab-content" style="display: block;">
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.95rem;">Salvar em: <strong style="color: #2dd4bf;">_memoria/empresa.md</strong></p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode('code-empresa')">Copiar</button>
+                <pre id="code-empresa"></pre>
+            </div>
+        </div>
+
+        <div id="tab-preferencias" class="tab-content" style="display: none;">
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.95rem;">Salvar em: <strong style="color: #2dd4bf;">_memoria/preferencias.md</strong></p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode('code-preferencias')">Copiar</button>
+                <pre id="code-preferencias"></pre>
+            </div>
+        </div>
+
+        <div id="tab-estrategia" class="tab-content" style="display: none;">
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.95rem;">Salvar em: <strong style="color: #2dd4bf;">_memoria/estrategia.md</strong></p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode('code-estrategia')">Copiar</button>
+                <pre id="code-estrategia"></pre>
+            </div>
+        </div>
+
+        <div id="tab-design" class="tab-content" style="display: none;">
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.95rem;">Salvar em: <strong style="color: #2dd4bf;">identidade/design-guide.md</strong></p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode('code-design')">Copiar</button>
+                <pre id="code-design"></pre>
+            </div>
+        </div>
+
+        <div id="tab-claude" class="tab-content" style="display: none;">
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.95rem;">Salvar em: <strong style="color: #2dd4bf;">CLAUDE.md</strong></p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode('code-claude')">Copiar</button>
+                <pre id="code-claude"></pre>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-secondary" onclick="backToForm()">Editar Respostas</button>
+            <button class="btn btn-primary" onclick="downloadAllFiles()" style="background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);">Baixar Todos os Arquivos</button>
+            <button class="btn btn-primary" onclick="alert('Setup finalizado! Lembre-se de salvar os arquivos copiados.')">Concluído</button>
+        </div>
+    </div>
+
+    <div class="success-toast" id="toast">Copiado para a área de transferência!</div>
+
+    <script>
+        let currentStep = 1;
+        let selectedProfile = 'solopreneur';
+
+        function selectProfile(profile, element) {
+            selectedProfile = profile;
+            document.querySelectorAll('.profile-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function changeStep(direction) {
+            const currentStepContent = document.getElementById(`step-${currentStep}`);
+            const currentDot = document.querySelector(`.step-dot[data-step="${currentStep}"]`);
+
+            if (direction === 1) {
+                if (currentStep < 4) {
+                    currentStepContent.classList.remove('active');
+                    currentDot.classList.remove('active');
+                    currentDot.classList.add('completed');
+                    
+                    currentStep++;
+                    
+                    const nextStepContent = document.getElementById(`step-${currentStep}`);
+                    const nextDot = document.querySelector(`.step-dot[data-step="${currentStep}"]`);
+                    nextStepContent.classList.add('active');
+                    nextDot.classList.add('active');
+                } else {
+                    generateMarkdowns();
+                }
+            } else {
+                if (currentStep > 1) {
+                    currentStepContent.classList.remove('active');
+                    currentDot.classList.remove('active');
+                    
+                    currentStep--;
+                    
+                    const prevStepContent = document.getElementById(`step-${currentStep}`);
+                    const prevDot = document.querySelector(`.step-dot[data-step="${currentStep}"]`);
+                    prevDot.classList.remove('completed');
+                    prevDot.classList.add('active');
+                    prevStepContent.classList.add('active');
+                }
+            }
+
+            // Update Progress Bar
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = `${((currentStep - 1) / 3) * 100}%`;
+
+            // Navigation Buttons Visibility
+            const btnBack = document.getElementById('btn-back');
+            const btnNext = document.getElementById('btn-next');
+
+            btnBack.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+            btnNext.innerText = currentStep === 4 ? 'Gerar Arquivos' : 'Avançar';
+        }
+
+        function generateMarkdowns() {
+            const name = document.getElementById('biz-name').value;
+            const deliver = document.getElementById('biz-deliver').value;
+            const clients = document.getElementById('biz-clients').value;
+            const team = document.getElementById('biz-team').value;
+            const voiceStyle = document.getElementById('voice-style').value;
+            const voiceAvoid = document.getElementById('voice-avoid').value;
+            const strategyBottleneck = document.getElementById('strategy-bottleneck').value;
+            const strategyPain = document.getElementById('strategy-pain').value || '*A definir pelo usuário posteriormente.*';
+            const brandColors = document.getElementById('brand-colors').value || 'Não especificadas';
+            const brandFonts = document.getElementById('brand-fonts').value || 'Não especificadas';
+
+            // 1. empresa.md
+            const mdEmpresa = `# Empresa
+
+> Memória central do negócio. O Claude lê esse arquivo antes de cada resposta.
+> Preenchido pelo instalador interativo.
+
+**Nome:** ${name}
+**Negócio:** Odontologia e cuidados de saúde bucal
+**O que faz:** ${deliver}
+**Perfil:** ${selectedProfile.charAt(0).toUpperCase() + selectedProfile.slice(1)}
+**Atende clientes:** ${clients}
+**Equipe:** ${team}
+**Ferramentas:** A definir
+**Principais entregas:** Serviços odontológicos humanizados e atendimento personalizado.
+
+## Contexto adicional
+O atendimento visa aliviar a dor e solucionar necessidades urgentes ou de rotina com o máximo de acolhimento.`;
+
+            // 2. preferencias.md
+            const mdPreferencias = `# Preferências de Tom e Estilo
+
+> Diretrizes de comunicação e escrita do negócio. O Claude lê esse arquivo para calibrar as saídas de texto.
+
+## Tom de voz
+- **Cordial e Acolhedor:** Foco em tranquilizar o paciente e demonstrar interesse genuíno.
+- **Linguagem Acessível:** ${voiceStyle}
+- **Clareza e Agilidade:** Conduzir o paciente para tirar dúvidas e agendar com facilidade.
+
+## O que evitar
+- **Jargões Artificiais:** ${voiceAvoid}
+- **Excesso de Emojis:** Manter o design de texto mais limpo e legível.`;
+
+            // 3. estrategia.md
+            const mdEstrategia = `# Estratégia e Foco Atual
+
+> Prioridades e foco estratégico do negócio. O Claude lê esse arquivo para propor ações integradas ao momento.
+
+## Gargalo Atual
+- ${strategyBottleneck}
+
+## Pra tirar das costas (Candidatas a Skill)
+- ${strategyPain}
+
+## Próximas Prioridades
+1. **Presença em Canais Digitais:** Criação de postagens informativas e humanizadas.
+2. **Captação de Agendamentos:** Ajustar scripts e funis simples de agendamento via WhatsApp.
+3. **Divulgação Regional:** Posicionamento local para atrair pacientes com urgências e dores.`;
+
+            // 4. design-guide.md
+            const mdDesign = `# Identidade visual
+
+> Como a marca aparece em tudo que o MazyOS gera.
+
+---
+
+## Cores
+- **Cores principais:** ${brandColors}
+- **Cor de destaque / CTA:** A definir
+- **Texto principal:** A definir
+
+---
+
+## Tipografia
+- **Títulos e destaques:** ${brandFonts}
+- **Corpo e botões:** ${brandFonts}
+
+---
+
+## Elementos-chave
+- Bordas: Leves e arredondadas
+- Botões: Claros e cordiais
+- Sombras: Sutis
+
+---
+
+## Logo
+- **Arquivo:** A ser inserido em \`identidade/logo.png\` ou \`logo.svg\``;
+
+            // 5. CLAUDE.md
+            const mdClaude = `# ${name} — MazyOS
+
+> Molde do CLAUDE.md aplicado a **${selectedProfile}** — adaptado para o negócio.
+
+## O que é esse workspace
+
+Operação de marketing, captação e gerenciamento da ${name}. Aqui nós estruturamos a presença digital da clínica, criamos conteúdos de divulgação e organizo fluxos de atendimento e roteiros de agendamento.
+
+**Estrutura de pastas:**
+- \`_memoria/\` — quem eu sou, como falo, o que tá em foco (empresa, preferências, estratégia)
+- \`identidade/\` — cores, fontes, logo, padrão visual
+- \`marketing/\` — conteúdo de divulgação, posts para redes sociais, campanhas e scripts
+- \`saidas/\` — relatórios, propostas, documentos pontuais
+- \`dados/\` — arquivos a analisar (planilhas de agendamentos, dados de anúncios)
+- \`scripts/\` — utilitários (gerar imagem, renderizar HTML em PNG, automações)
+
+## Quem sou
+
+Sou a Dra. Sarah Dantas, cirurgiã-dentista. Realizo atendimentos clínicos gerais como limpeza, restauração, endodontia (canal) e outros procedimentos. Meu diferencial é um atendimento focado na dor do paciente, de forma cordial, acolhedora e extremamente humanizada.
+
+## O que produzo e divulgo
+
+- Conteúdos de conscientização sobre saúde bucal e rotinas clínicas no Instagram/canais digitais.
+- Scripts de atendimento humanizado e cordial no WhatsApp.
+
+## Meus pacientes
+
+${clients}
+
+## Tom de voz
+
+${voiceStyle}
+
+**Evitar:**
+- ${voiceAvoid}
+
+## Posicionamento
+
+Atendimento odontológico de excelência com tratamento humanizado do momento da dor. Resolução ágil de urgências com empatia, acolhimento e comunicação direta.`;
+
+            document.getElementById('code-empresa').innerText = mdEmpresa;
+            document.getElementById('code-preferencias').innerText = mdPreferencias;
+            document.getElementById('code-estrategia').innerText = mdEstrategia;
+            document.getElementById('code-design').innerText = mdDesign;
+            document.getElementById('code-claude').innerText = mdClaude;
+
+            document.getElementById('form-container').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+        }
+
+        function backToForm() {
+            document.getElementById('results-container').style.display = 'none';
+            document.getElementById('form-container').style.display = 'block';
+        }
+
+        function showTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(tabId).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function copyCode(codeId) {
+            const text = document.getElementById(codeId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2000);
+            });
+        }
+
+        function downloadMD(codeId, filename) {
+            const text = document.getElementById(codeId).innerText;
+            const blob = new Blob([text], { type: 'text/markdown;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadAllFiles() {
+            downloadMD('code-empresa', 'empresa.md');
+            setTimeout(() => downloadMD('code-preferencias', 'preferencias.md'), 100);
+            setTimeout(() => downloadMD('code-estrategia', 'estrategia.md'), 200);
+            setTimeout(() => downloadMD('code-design', 'design-guide.md'), 300);
+            setTimeout(() => downloadMD('code-claude', 'CLAUDE.md'), 400);
+        }
+    </script>
+</body>
+</html>

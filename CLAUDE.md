@@ -1,115 +1,57 @@
-# MazyOS — Sistema operacional do negócio
+# Dra. Sarah Dantas — MazyOS
 
-Sua empresa roda em cima desse arquivo. Aqui ficam as regras de operação
-do MazyOS — como o Claude lê o contexto, aprende com correções, mantém
-tudo atualizado e cria skills novas conforme a operação evolui.
+> Molde do CLAUDE.md aplicado a **criador solo** — adaptado para a Clínica Odontológica Sarah Dantas. Aqui ficam as regras de operação e as memórias do negócio.
 
-Esse arquivo é editável. Quando o `/instalar` rodar, ele complementa o
-final dessa página com as regras específicas do seu negócio.
+## O que é esse workspace
 
----
+Operação de marketing, captação e gerenciamento da Clínica Odontológica Sarah Dantas. Aqui eu estruturo a presença digital da clínica, crio conteúdos de divulgação e organizo fluxos de atendimento e roteiros de agendamento de pacientes.
 
-## Contexto do negócio
+**Estrutura de pastas:**
+- `_memoria/` — quem eu sou, como falo, o que tá em foco (empresa, preferências, estratégia)
+- `identidade/` — cores, fontes, logo, padrão visual
+- `marketing/` — conteúdo de divulgação, posts para redes sociais, campanhas e scripts
+- `saidas/` — relatórios, propostas, documentos pontuais
+- `dados/` — arquivos a analisar (planilhas de agendamentos, dados de anúncios)
+- `scripts/` — utilitários (gerar imagem, renderizar HTML em PNG, automações)
+- `templates/` — modelos de arquivos e skills reutilizáveis
 
-No início de toda conversa, ler os seguintes arquivos (quando existirem
-e estiverem preenchidos):
+## Quem sou
 
-1. `_memoria/empresa.md` — quem é o usuário, o que faz, como funciona o negócio
-2. `_memoria/preferencias.md` — tom de voz, estilo de escrita, o que evitar
-3. `_memoria/estrategia.md` — foco atual, prioridades, prazos
+Sou a Dra. Sarah Dantas, cirurgiã-dentista. Realizo atendimentos clínicos gerais como limpeza, restauração, endodontia (canal) e outros procedimentos. Meu diferencial é um atendimento focado na dor do paciente, de forma cordial, acolhedora e extremamente humanizada.
 
-Usar essas informações como base pra qualquer resposta ou decisão. Ao
-sugerir prioridades, formatos ou abordagens, considerar o foco atual
-descrito em `estrategia.md`.
+## O que produzo e divulgo
 
-Pra qualquer tarefa visual (carrossel, post, landing page), consultar
-`identidade/design-guide.md` como referência de estilo.
+- Conteúdos de conscientização sobre saúde bucal e rotinas clínicas no Instagram/canais digitais.
+- Scripts de atendimento humanizado e cordial no WhatsApp para a auxiliar gerenciar os agendamentos.
+- Orientações e lembretes para pacientes sobre cuidados pós-procedimento.
 
-Não é necessário listar o que foi lido nem confirmar a leitura. Apenas
-usar o contexto naturalmente.
+## Meus pacientes
 
----
+Pacientes locais que buscam alívio para dores odontológicas agudas (urgências de canal/endodontia) e pessoas interessadas em procedimentos preventivos ou de manutenção (limpeza, restauração) com atendimento de qualidade e acolhimento.
 
-## Fluxo de trabalho
+## Tom de voz
 
-Antes de executar qualquer tarefa, verificar se existe skill relevante
-em `.claude/skills/`. Se encontrar, seguir as instruções da skill. Se
-não encontrar, executar a tarefa normalmente.
+Atendimento humanizado, cordial e sem excesso de jargões técnicos de odontologia. Focado em identificar a necessidade de urgência e conduzir de forma empática ao agendamento de consultas.
 
-Ao concluir uma tarefa que não tinha skill mas parece repetível (o
-usuário provavelmente vai pedir de novo no futuro), perguntar:
+**Evitar:**
+- Jargões artificiais/falsos como "vamos juntos", "alavancar", "sinergia".
+- Excesso de emojis (manter visual limpo e profissional).
 
-> "Isso pode virar uma skill pra próxima vez. Quer que eu crie?"
+## Posicionamento
 
-Não perguntar pra tarefas pontuais ou perguntas simples. Só quando o
-padrão de repetição for claro.
+Atendimento odontológico de excelência com tratamento humanizado do momento da dor. Resolução ágil de urgências com empatia, acolhimento e comunicação direta, simples e empática com o paciente.
 
----
+## Regras do sistema
 
-## Aprender com correções
+- Conteúdos e scripts novos salvar em `marketing/conteudo/` ou pasta correspondente
+- Relatórios ou exportações de agendamento devem ser colocados em `dados/`
 
-Quando o usuário corrigir algo, melhorar uma resposta ou dar uma
-instrução que parece permanente (frases como "na verdade é assim", "não
-faça mais isso", "prefiro assim", "sempre que...", "evita...", "da
-próxima vez..."), perguntar:
+## Ferramentas conectadas
 
-> "Quer que eu salve isso pra não precisar repetir?"
+- [ ] Notion
+- [ ] Canva
+- [ ] Google Calendar
+- [ ] Meta Ads
+- [ ] Google Ads
 
-Se sim, identificar onde faz mais sentido salvar:
-
-- **Sobre o negócio** (clientes, serviços, mercado) → `_memoria/empresa.md`
-- **Sobre preferências e estilo** (tom de voz, formato, o que evitar) → `_memoria/preferencias.md`
-- **Sobre prioridades e foco** (projetos, metas, prazos) → `_memoria/estrategia.md`
-- **Regra de comportamento nessa pasta** → próprio `CLAUDE.md`
-
-Salvar com uma linha nova clara, sem reformatar o arquivo inteiro.
-Confirmar mostrando a linha adicionada.
-
-Não perguntar se a correção for óbvia de contexto imediato (ex: "na
-verdade o arquivo se chama X"). Só perguntar quando a informação tiver
-valor duradouro.
-
----
-
-## Manter contexto atualizado
-
-Ao terminar uma tarefa que mudou algo relevante (cliente novo, skill
-nova, mudança de foco, processo novo, ferramenta instalada, estrutura
-alterada), perguntar:
-
-> "Isso mudou algo no teu contexto. Quer que eu atualize a memória?"
-
-Se sim, identificar o que atualizar:
-
-- **Cliente, serviço, ferramenta, equipe** → `_memoria/empresa.md`
-- **Mudança de prioridade ou foco** → `_memoria/estrategia.md`
-- **Tom ou estilo** → `_memoria/preferencias.md`
-- **Pasta, regra de organização, skill criada** → `CLAUDE.md`
-- **Visual (cores, fontes, logo)** → `identidade/design-guide.md`
-
-Mostrar o que vai mudar antes de salvar. Não reformatar o arquivo
-inteiro, só adicionar ou editar a linha relevante.
-
-**Quando NÃO perguntar:**
-- Tarefas pontuais sem impacto no contexto (escrever um email avulso, criar um post)
-- Perguntas simples ou conversas sem ação
-- Mudanças já salvas pelo bloco "Aprender com correções"
-
-**Dica:** rode `/atualizar` pra uma varredura completa quando houver dúvida.
-
----
-
-## Criação de skills
-
-Quando o usuário pedir skill nova:
-
-1. Verificar se existe template relevante em `templates/skills/`. Se
-   existir, usar como base e adaptar pro contexto
-2. Perguntar se é específica desse projeto ou útil em qualquer:
-   - Específica → `.claude/skills/nome-da-skill/SKILL.md` (local)
-   - Universal → `~/.claude/skills/nome-da-skill/SKILL.md` (global)
-3. Ler `_memoria/empresa.md` e `_memoria/preferencias.md` pra calibrar
-   o conteúdo da skill ao contexto do negócio
-4. Se a skill precisar de arquivos de apoio (templates, exemplos),
-   criar dentro da pasta da skill
-5. Seguir o fluxo da skill-creator nativa do Claude Code
+*(Marcar conforme for instalando os MCPs)*

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dentista em Petrolina - Clínica Odontológica Sarah Dantas. Atendimento exclusivo em odontologia particular: canal (endodontia), estética e urgências.">
+    <title>Dentista em Petrolina | Clínica Odontológica Sarah Dantas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SVG Sprite Local (Para alta performance e nitidez dos ícones de linha) -->
+    <svg style="display: none;">
+        <!-- Ícone Dente / Logo -->
+        <g id="icon-tooth">
+            <path d="M12 2C11.5 2 10.9 2.1 10.4 2.3C7.9 3.2 6 5.8 6 8.5C6 11.2 7 12.5 8 14C9 15.5 9.5 17.5 9.5 19.5C9.5 21 10.5 22 11.5 22C12.5 22 13 21 13.5 19.5C14 17.5 14.5 15.5 15.5 14C16.5 12.5 17.5 11.2 17.5 8.5C17.5 5.8 15.6 3.2 13.1 2.3C12.7 2.1 12.2 2 12 2ZM10.8 4.2C11.2 4.1 11.6 4 12 4C13.8 4 15.5 5.7 15.5 7.5C15.5 8.3 14.8 9 14 9C13.2 9 12.5 8.3 12.5 7.5C12.5 6.7 11.8 6 11 6C10.2 6 9.5 6.7 9.5 7.5C9.5 8.3 8.8 9 8 9C7.2 9 6.5 8.3 6.5 7.5C6.5 5.7 8.2 4 10 4C10.3 4 10.5 4.1 10.8 4.2Z"/>
+        </g>
+        <!-- Ícone Checkmark -->
+        <g id="icon-check">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor"/>
+        </g>
+        <!-- Ícone WhatsApp (Moderno de Alta Definição) -->
+        <g id="icon-whatsapp">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12.03 2C6.5 2 2 6.48 2 12.01c0 1.91.53 3.68 1.46 5.2L2.05 22l4.95-1.3c1.47.8 3.14 1.26 4.93 1.26 5.53 0 10.03-4.5 10.03-10.01C22 6.48 17.53 2 12.03 2zm6.06 13.91c-.24.69-1.22 1.26-1.68 1.33-.42.06-.98.11-3-.73-2.58-1.07-4.22-3.7-4.35-3.88-.13-.17-1.04-1.39-1.04-2.66 0-1.27.65-1.89.88-2.13.23-.24.5-.3.66-.3a.5.5 0 01.48.01c.15.01.34-.06.53.4.2.47.67 1.63.72 1.75.06.12.1.26.02.42-.08.16-.12.26-.24.4-.12.14-.25.3-.36.41-.11.1-.22.22-.1.44.13.22.57 1.06 1.22 1.64.84.75 1.55.99 1.77 1.1.22.11.35.09.48-.06.13-.15.56-.65.71-.87.15-.22.3-.19.51-.11.21.08 1.3.61 1.52.73.22.11.37.17.42.26.06.1.06.55-.19 1.24z" fill="currentColor"/>
+        </g>
+        <!-- Ícone Instagram -->
+        <g id="icon-instagram">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/>
+        </g>
+        <!-- Ícone Facebook -->
+        <g id="icon-facebook">
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z" fill="currentColor"/>
+        </g>
+        <!-- Ícone Telefone -->
+        <g id="icon-phone">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </g>
+        <!-- Ícone Localização -->
+        <g id="icon-location">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </g>
+        <!-- Ícone Email -->
+        <g id="icon-email">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </g>
+        <!-- Ícone Seta Direita Minimalista -->
+        <g id="icon-arrow-right-minimal">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- Ícone Estrela -->
+        <g id="icon-star">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/>
+        </g>
+
+        <!-- Ícones de Serviço Simplificados e Lineares -->
+        <g id="icon-urgencia">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <g id="icon-profilaxia">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="icon-extracao">
+            <path d="M12 4v12M8 8l4-4 4 4M5 16h14c0 3-2 4-7 4s-7-1-7-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+    </svg>
+
+    <!-- Barra de Anúncio Superior (Destaque Exclusivo) -->
+    <div class="announcement-bar">
+        <div class="container">
+            <div class="announcement-bar-content">
+                <span>Atendimento exclusivo em odontologia particular em Petrolina - PE</span>
+                <span>•</span>
+                <span>Urgências clínicas: <a href="https://wa.me/5587999991234?text=Olá!" target="_blank">(87) 99999-1234</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho (Navbar) -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#inicio" class="logo">
+                    <svg class="logo-icon"><use xlink:href="#icon-tooth"></use></svg>
+                    <span class="logo-text">Sarah Dantas</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#servicos" class="nav-link">Especialidades</a></li>
+                    <li><a href="#particular" class="nav-link">Particular</a></li>
+                    <li><a href="#jornada" class="nav-link">Experiência</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="https://wa.me/5587999991234?text=Olá! Vim pelo site e gostaria de agendar uma consulta particular." target="_blank" class="btn btn-primary">
+                        Agendar Horário
+                    </a>
+                </div>
+
+                <button class="menu-toggle" aria-label="Abrir Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Hero (Petrolina Conversão) -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="section-tag">Odontologia de Alta Performance</span>
+                    <h1>A harmonia ideal entre alta tecnologia e o <span>cuidado que seu sorriso merece.</span></h1>
+                    <p class="hero-subtitle">Referência em tratamento de canal (Endodontia), restaurações estéticas e urgências. Odontologia de alto padrão com atendimento acolhedor no Vale do São Francisco.</p>
+                    
+                    <div class="hero-actions">
+                        <a href="https://wa.me/5587999991234?text=Olá! Gostaria de agendar uma consulta com a Dra. Sarah." target="_blank" class="btn btn-whatsapp">
+                            <svg style="width:18px;height:18px;fill:currentColor;"><use xlink:href="#icon-whatsapp"></use></svg>
+                            Falar no WhatsApp
+                        </a>
+                        <a href="#servicos" class="btn btn-secondary">Ver Especialidades</a>
+                    </div>
+
+                    <!-- Contadores de Reputação Integrados -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">8<span>+</span></span>
+                            <span class="stat-lbl">Anos de Experiência</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">+3.000</span>
+                            <span class="stat-lbl">Sorrisos Mapeados</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">4.9<span>★</span></span>
+                            <span class="stat-lbl">Nota do Google</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-img-box">
+                    <div class="hero-img-card">
+                        <img src="assets/dentist_hero.jpeg" alt="Dra. Sarah Dantas, profissional de odontologia em Petrolina">
+                        <div class="hero-img-badge">
+                            <div class="hero-badge-check">✓</div>
+                            <p>Consulta 100% Exclusiva</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre Dra. Sarah Dantas -->
+    <section id="sobre" class="section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-holder">
+                    <div class="about-img-frame">
+                        <img src="assets/clinic_room.jpeg" alt="Consultório odontológico higienizado em Petrolina">
+                    </div>
+                </div>
+                
+                <div class="about-content">
+                    <span class="section-tag">A Profissional</span>
+                    <h3>Excelência técnica e dedicação ao bem-estar da sua saúde bucal</h3>
+                    <p>Sob a coordenação da <strong>Dra. Sarah Dantas</strong>, nossa clínica oferece um padrão de excelência respaldado pelo rigor científico e pelo acolhimento humanizado. Entendemos que cada paciente é único, e por isso desenhamos tratamentos integrados que buscam restabelecer a harmonia estética e a eficiência mastigatória da sua boca.</p>
+                    <p>Nosso espaço foi planejado sob conceitos de baixo estresse sensorial (ambiente silencioso e acolhedor) e biossegurança rigorosa, garantindo procedimentos tranquilos mesmo nos casos de maior complexidade, como dores agudas de canal.</p>
+                    
+                    <div class="about-bullets">
+                        <div class="about-bullet">
+                            <svg class="about-bullet-icon"><use xlink:href="#icon-check"></use></svg>
+                            <div>
+                                <h4>Mapeamento Científico</h4>
+                                <p>Diagnósticos baseados em evidências e imagens de alta definição.</p>
+                            </div>
+                        </div>
+                        <div class="about-bullet">
+                            <svg class="about-bullet-icon"><use xlink:href="#icon-check"></use></svg>
+                            <div>
+                                <h4>Controle Sensorial</h4>
+                                <p>Uso de motores de ruído reduzido e ambiente planejado contra estresse.</p>
+                            </div>
+                        </div>
+                        <div class="about-bullet">
+                            <svg class="about-bullet-icon"><use xlink:href="#icon-check"></use></svg>
+                            <div>
+                                <h4>Biossegurança Padrão Ouro</h4>
+                                <p>Seguimos as normas sanitárias de assepsia com rigor absoluto.</p>
+                            </div>
+                        </div>
+                        <div class="about-bullet">
+                            <svg class="about-bullet-icon"><use xlink:href="#icon-check"></use></svg>
+                            <div>
+                                <h4>Pós-Tratamento Direto</h4>
+                                <p>Linha de WhatsApp exclusiva para tirar qualquer dúvida pós-procedimento.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contato" class="btn btn-secondary">Fale com nossa equipe</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Especialidades -->
+    <section id="servicos" class="section section-alt">
+        <div class="container">
+            <div class="services-intro-flex">
+                <div class="section-header">
+                    <span class="section-tag">Áreas de Atuação</span>
+                    <h2>Soluções Odontológicas Integradas em Petrolina</h2>
+                </div>
+                <div>
+                    <a href="https://wa.me/5587999991234?text=Olá! Gostaria de tirar dúvidas sobre os tratamentos de vocês." target="_blank" class="btn btn-outline-gold">
+                        Consultar Procedimentos
+                    </a>
+                </div>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Serviço 1: Canal -->
+                <div class="service-card">
+                    <div class="service-icon-box has-real-icon">
+                        <img src="assets/icon_canal.png" alt="Tratamento de Canal" class="service-icon-img-real">
+                    </div>
+                    <h3>Endodontia Avançada e Micro-Invasiva</h3>
+                    <p>Tratamentos de canal rápidos e confortáveis, realizados com instrumentação rotatória e protocolos de isolamento absoluto para preservar a estrutura natural do dente.</p>
+                    <a href="#contato" class="service-link">
+                        Saber mais
+                        <svg><use xlink:href="#icon-arrow-right-minimal"></use></svg>
+                    </a>
+                </div>
+
+                <!-- Serviço 2: Urgência -->
+                <div class="service-card">
+                    <div class="service-icon-box has-real-icon">
+                        <img src="assets/icon_avaliacao.png" alt="Atendimento Prioritário" class="service-icon-img-real">
+                    </div>
+                    <h3>Atendimento Clínico Prioritário</h3>
+                    <p>Janelas de encaixe diário dedicadas a dores de dente severas, inflamações bucais agudas ou fraturas, oferecendo diagnóstico rápido e alívio imediato.</p>
+                    <a href="#contato" class="service-link">
+                        Saber mais
+                        <svg><use xlink:href="#icon-arrow-right-minimal"></use></svg>
+                    </a>
+                </div>
+
+                <!-- Serviço 3: Restaurações -->
+                <div class="service-card">
+                    <div class="service-icon-box has-real-icon">
+                        <img src="assets/icon_restauracao.png" alt="Restaurações Estéticas" class="service-icon-img-real">
+                    </div>
+                    <h3>Cosmética Dental e Restaurações Biomiméticas</h3>
+                    <p>Substituição de tecidos perdidos com resinas poliméricas de alta resistência. Devolvemos a translucidez, anatomia e brilho natural do esmalte de forma invisível.</p>
+                    <a href="#contato" class="service-link">
+                        Saber mais
+                        <svg><use xlink:href="#icon-arrow-right-minimal"></use></svg>
+                    </a>
+                </div>
+
+                <!-- Serviço 4: Profilaxia -->
+                <div class="service-card">
+                    <div class="service-icon-box has-real-icon">
+                        <img src="assets/icon_limpeza.png" alt="Terapia Preventiva e Saúde Gengival" class="service-icon-img-real">
+                    </div>
+                    <h3>Terapia Preventiva e Saúde Gengival</h3>
+                    <p>Limpeza clínica detalhada, remoção de biofilmes por ultrassom e raspagem terapêutica para preservar a integridade óssea e gengival do seu sorriso.</p>
+                    <a href="#contato" class="service-link">
+                        Saber mais
+                        <svg><use xlink:href="#icon-arrow-right-minimal"></use></svg>
+                    </a>
+                </div>
+
+                <!-- Serviço 5: Reabilitação Básica -->
+                <div class="service-card">
+                    <div class="service-icon-box has-real-icon">
+                        <img src="assets/icon_protese.png" alt="Reabilitação Protética" class="service-icon-img-real">
+                    </div>
+                    <h3>Reabilitação Protética e Oclusal</h3>
+                    <p>Desenho e assentamento de próteses parciais, totais e coroas cerâmicas para reabilitar dentes comprometidos ou ausentes, readequando o equilíbrio da mastigação.</p>
+                    <a href="#contato" class="service-link">
+                        Saber mais
+                        <svg><use xlink:href="#icon-arrow-right-minimal"></use></svg>
+                    </a>
+                </div>
+
+                <!-- Serviço 6: Extrações -->
+                <div class="service-card">
+                    <div class="service-icon-box has-real-icon">
+                        <img src="assets/icon_implante.png" alt="Cirurgia Oral Conservadora" class="service-icon-img-real">
+                    </div>
+                    <h3>Cirurgia Oral Conservadora</h3>
+                    <p>Procedimentos cirúrgicos de extrações de elementos comprometidos ou dentes inclusos, conduzidos com anestesia localizada precisa e rápido pós-operatório.</p>
+                    <a href="#contato" class="service-link">
+                        Saber mais
+                        <svg><use xlink:href="#icon-arrow-right-minimal"></use></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Explicativa: Odontologia Particular Exclusiva (Sublime PNZ Inspired) -->
+    <section id="particular" class="section private-dentistry">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <span class="section-tag" style="color: var(--color-secondary);">Diferencial Clínico</span>
+                <h2>A Excelência do Atendimento Particular</h2>
+                <p>Priorizamos a sua saúde bucal através de um modelo focado inteiramente na qualidade da entrega, sem as limitações operacionais de convênios.</p>
+            </div>
+
+            <div class="private-benefits">
+                <!-- Benefício 1 -->
+                <div class="private-benefit-card">
+                    <h3><span>01.</span> Consultas Sem Pressa</h3>
+                    <p>Garantimos 1 hora de atenção individualizada para cada atendimento. Isso permite um diagnóstico exaustivo, discussões clínicas abertas e a execução de procedimentos no seu ritmo, sem salas de espera cheias.</p>
+                </div>
+                
+                <!-- Benefício 2 -->
+                <div class="private-benefit-card">
+                    <h3><span>02.</span> Materiais de Alto Padrão</h3>
+                    <p>Trabalhamos exclusivamente com as marcas odontológicas e anestésicas de referência internacional. Isso resulta em maior durabilidade das restaurações e máxima segurança nos procedimentos cirúrgicos.</p>
+                </div>
+
+                <!-- Benefício 3 -->
+                <div class="private-benefit-card">
+                    <h3><span>03.</span> Canal de Reembolso Facilitado</h3>
+                    <p>Embora atuemos de forma particular, nossa equipe administrativa fornece documentação, relatórios e recibos timbrados detalhados para que você possa pleitear o reembolso perante sua operadora de saúde de forma simples.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Jornada do Paciente ("Como Conduzimos a Sua Saúde Bucal") -->
+    <section id="jornada" class="section">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <span class="section-tag">Transparência</span>
+                <h2>A Experiência do Paciente</h2>
+                <p>Nossos protocolos clínicos são sequenciados de forma lógica para garantir tranquilidade do início ao fim.</p>
+            </div>
+            
+            <div class="journey-timeline">
+                <div class="journey-card">
+                    <div class="journey-step-num">01</div>
+                    <h3>Diagnóstico Integral</h3>
+                    <p>Ouvimos detalhadamente as suas sensibilidades, receios e dores prévias para construir um mapeamento clínico completo antes de qualquer intervenção.</p>
+                </div>
+                <div class="journey-card">
+                    <div class="journey-step-num">02</div>
+                    <h3>Planejamento Customizado</h3>
+                    <p>Apresentamos as alternativas de tratamento de forma didática e transparente, definindo prazos e materiais sem jargões ou surpresas financeiras.</p>
+                </div>
+                <div class="journey-card">
+                    <div class="journey-step-num">03</div>
+                    <h3>Execução Confortável</h3>
+                    <p>Procedimentos guiados por controle de ansiedade sensorial, isolamento acústico e técnicas anestésicas locais altamente eficazes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Depoimentos (Prova Social Realista) -->
+    <section id="depoimentos" class="section section-alt">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <span class="section-tag">Depoimentos</span>
+                <h2>Experiências Compartilhadas pelos Nossos Pacientes</h2>
+                <p>A satisfação de quem confiou no rigor científico e na atenção dedicada de nossa equipe.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Depoimento 1 -->
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                    </div>
+                    <p>"A Dra. Sarah Dantas e sua equipe oferecem um padrão de atendimento que eu nunca havia vivenciado na odontologia. O consultório é impecável, silencioso e o tratamento de canal foi de uma tranquilidade absoluta."</p>
+                    <div class="testimonial-author">
+                        <h4>Mariana Souza</h4>
+                        <span>Paciente de Endodontia</span>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                    </div>
+                    <p>"Excelente experiência do início ao fim. A clareza nas explicações e o nível de detalhismo no planejamento de minhas restaurações estéticas me deixaram totalmente seguro. Recomendo fortemente."</p>
+                    <div class="testimonial-author">
+                        <h4>Ricardo Mello</h4>
+                        <span>Restaurações Estéticas</span>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                        <svg><use xlink:href="#icon-star"></use></svg>
+                    </div>
+                    <p>"Precisei de atendimento emergencial em um final de semana e a atenção dedicada pela clínica foi exemplar. A precisão técnica e o acolhimento rápido resolveram meu problema imediatamente."</p>
+                    <div class="testimonial-author">
+                        <h4>Patrícia Lima</h4>
+                        <span>Atendimento Prioritário</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Dúvidas Frequentes (FAQ) -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <span class="section-tag">Dúvidas Frequentes</span>
+                <h2>Informações Úteis Para Sua Consulta</h2>
+                <p>Acreditamos na total transparência da conduta clínica. Esclareça suas principais dúvidas sobre nosso funcionamento.</p>
+            </div>
+            
+            <div class="faq-grid">
+                <!-- Pergunta 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        O tratamento de canal costuma doer durante a sessão?
+                        <span class="faq-icon-holder"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Não. Com os bloqueios anestésicos modernos e a infusão medicamentosa lenta e controlada, a dor da inflamação interna do dente é neutralizada por completo antes de iniciarmos. O procedimento é rápido e visa justamente <strong>cessar</strong> a dor aguda que o paciente vinha sentindo.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Como faço para solicitar reembolso perante a minha operadora?
+                        <span class="faq-icon-holder"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Disponibilizamos todos os relatórios diagnósticos, histórico de imagens e recibos oficiais com a devida qualificação de nossa equipe técnica e do CRO-PE da Dra. Sarah Dantas. Basta anexar essa documentação no aplicativo de sua seguradora para pleitear o reembolso conforme as regras do seu contrato.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Como funciona o suporte emergencial em Petrolina?
+                        <span class="faq-icon-holder"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Dispomos de um canal exclusivo de WhatsApp para triagem rápida. Se você apresentar dores persistentes, fraturas ou infecções periodontais agudas, nossa auxiliar clínica agendará uma janela prioritária em Petrolina para rápido acolhimento técnico.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pergunta 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Quais são as opções e prazos de pagamento disponíveis?
+                        <span class="faq-icon-holder"></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Trabalhamos com pagamentos via Pix ou cartões de débito e crédito. Para planejamentos de reabilitação oclusal de longo prazo ou tratamentos integrados, elaboramos formas de parcelamento facilitadas direto com nosso departamento administrativo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Galeria / Estrutura -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header section-header-center">
+                <span class="section-tag">Espaço Clínico</span>
+                <h2>Estrutura Planejada Para Seu Conforto</h2>
+                <p>Conheça um pouco do espaço que preparamos para receber você com total segurança, conforto e higiene.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Item Galeria 1 -->
+                <div class="service-card" style="padding: 0; overflow: hidden; border: 1px solid var(--color-border);">
+                    <img src="assets/reception.jpeg" alt="Recepção moderna e acolhedora da Clínica Sarah Dantas" style="width: 100%; height: 260px; object-fit: cover;">
+                    <div style="padding: 30px;">
+                        <h4 style="font-size: 1.15rem; color: var(--color-primary); margin-bottom: 5px;">Recepção Aconchegante</h4>
+                        <p style="margin-bottom: 0; font-size: 0.85rem; color: var(--color-text-muted);">Ambiente silencioso projetado sob medida para relaxar antes da consulta.</p>
+                    </div>
+                </div>
+                <!-- Item Galeria 2 -->
+                <div class="service-card" style="padding: 0; overflow: hidden; border: 1px solid var(--color-border);">
+                    <img src="assets/clinic_room.jpeg" alt="Sala de atendimento e cadeira odontológica higienizada" style="width: 100%; height: 260px; object-fit: cover;">
+                    <div style="padding: 30px;">
+                        <h4 style="font-size: 1.15rem; color: var(--color-primary); margin-bottom: 5px;">Consultório Tecnológico</h4>
+                        <p style="margin-bottom: 0; font-size: 0.85rem; color: var(--color-text-muted);">Tecnologia de ponta em instrumentação rotatória e biossegurança máxima.</p>
+                    </div>
+                </div>
+                <!-- Item Galeria 3 -->
+                <div class="service-card" style="padding: 0; overflow: hidden; border: 1px solid var(--color-border);">
+                    <img src="assets/dentist_hero.jpeg" alt="Dra. Sarah Dantas pronta para atendimento" style="width: 100%; height: 260px; object-fit: cover;">
+                    <div style="padding: 30px;">
+                        <h4 style="font-size: 1.15rem; color: var(--color-primary); margin-bottom: 5px;">Rigor Profissional</h4>
+                        <p style="margin-bottom: 0; font-size: 0.85rem; color: var(--color-text-muted);">Acompanhamento individualizado e focado integralmente na sua saúde.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato / Agendamento -->
+    <section id="contato" class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Painel Informativo Esquerdo -->
+                <div class="contact-info-card">
+                    <div>
+                        <h3>Agende Sua Consulta</h3>
+                        <p>Entre em contato com nossa equipe administrativa. Estamos prontos para coordenar o seu agendamento em Petrolina.</p>
+                    </div>
+                    
+                    <div>
+                        <div class="contact-item">
+                            <svg class="contact-item-icon"><use xlink:href="#icon-location"></use></svg>
+                            <div class="contact-item-text">
+                                <h4>Endereço da Clínica</h4>
+                                <p>Av. da Integração, 1500 - Sala 402<br>Centro, Petrolina - PE, 56304-000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg class="contact-item-icon"><use xlink:href="#icon-phone"></use></svg>
+                            <div class="contact-item-text">
+                                <h4>Suporte / WhatsApp</h4>
+                                <p><a href="https://wa.me/5587999991234?text=Olá! Vim pelo site da clínica." target="_blank">(87) 99999-1234</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <svg class="contact-item-icon"><use xlink:href="#icon-email"></use></svg>
+                            <div class="contact-item-text">
+                                <h4>E-mail Profissional</h4>
+                                <p>contato@drasarahdantas.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><use xlink:href="#icon-instagram"></use></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><use xlink:href="#icon-facebook"></use></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Painel de Formulário Direito -->
+                <div class="contact-form-card">
+                    <h3>Solicitar Avaliação</h3>
+                    <p>Preencha os dados abaixo e nossa equipe retornará em poucos minutos diretamente no seu WhatsApp para coordenar o horário.</p>
+                    
+                    <form id="contactFormV3" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nome Completo *</label>
+                                <input type="text" id="name" class="form-control" placeholder="Seu nome" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="form-label">WhatsApp / Telefone *</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="(87) 99999-9999" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email" class="form-label">E-mail</label>
+                                <input type="email" id="email" class="form-control" placeholder="seuemail@exemplo.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service" class="form-label">Especialidade Desejada</label>
+                                <select id="service" class="form-control">
+                                    <option value="geral">Terapia Preventiva / Limpeza</option>
+                                    <option value="canal">Endodontia Avançada e Micro-Invasiva</option>
+                                    <option value="urgencia">Atendimento Clínico Prioritário</option>
+                                    <option value="estetica">Cosmética Dental Biomimética</option>
+                                    <option value="reabilitacao">Reabilitação Protética e Oclusal</option>
+                                    <option value="outro">Outro Procedimento</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group form-group-full">
+                            <label for="message" class="form-label">Mensagem ou Sintomas (Opcional)</label>
+                            <textarea id="message" class="form-control" placeholder="Descreva brevemente sua necessidade ou o que está sentindo..."></textarea>
+                        </div>
+                        
+                        <div class="form-group-full" style="margin-top: 15px;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+                        </div>
+                    </form>
+                    
+                    <div id="formFeedbackV3" class="form-feedback"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Dra. Sarah Dantas</h4>
+                    <p>Odontologia de referência no Vale do São Francisco baseada em excelência científica e atendimento exclusivo de alto padrão.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><use xlink:href="#icon-instagram"></use></svg></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><use xlink:href="#icon-facebook"></use></svg></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-links-title">Especialidades</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#servicos">Endodontia Avançada</a></li>
+                        <li class="footer-link"><a href="#servicos">Atendimento Prioritário</a></li>
+                        <li class="footer-link"><a href="#servicos">Cosmética Dental Biomimética</a></li>
+                        <li class="footer-link"><a href="#particular">Odontologia Particular</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-links-title">Links Úteis</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="#sobre">A Profissional</a></li>
+                        <li class="footer-link"><a href="#jornada">A Experiência</a></li>
+                        <li class="footer-link"><a href="#faq">Dúvidas Frequentes</a></li>
+                        <li class="footer-link"><a href="#contato">Solicitar Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Clínica Odontológica Sarah Dantas. Todos os direitos reservados.</p>
+                <div class="footer-legal-links">
+                    <span>Dra. Sarah Dantas | CRO-PE 123.456</span>
+                    <a href="#">Termos éticos de Petrolina</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão de WhatsApp Flutuante de Alta Conversão -->
+    <a href="https://wa.me/5587999991234?text=Olá! Vim pelo site da clínica e gostaria de agendar um horário." target="_blank" class="whatsapp-float" aria-label="Falar pelo WhatsApp">
+        <svg viewBox="0 0 24 24"><use xlink:href="#icon-whatsapp"></use></svg>
+    </a>
+
+    <!-- Comportamentos Dinâmicos -->
+    <script>
+        // Menu Mobile Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Fechar todos os outros acordeões abertos
+                faqItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-answer').style.maxHeight = null;
+                });
+                
+                // Se o atual não estava ativo, abre
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        // Form Submission Mock (V3)
+        const contactForm = document.getElementById('contactFormV3');
+        const formFeedback = document.getElementById('formFeedbackV3');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const btn = contactForm.querySelector('button[type="submit"]');
+                const origText = btn.textContent;
+                btn.textContent = "ENVIANDO SOLICITAÇÃO...";
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.textContent = origText;
+                    btn.disabled = false;
+                    
+                    formFeedback.className = "form-feedback success";
+                    formFeedback.innerHTML = "<strong>Solicitação enviada com sucesso!</strong> A equipe da Dra. Sarah entrará em contato em breve pelo seu WhatsApp para coordenar o horário.";
+                    
+                    contactForm.reset();
+                    
+                    // Sumir aviso após 6 segundos
+                    setTimeout(() => {
+                        formFeedback.style.display = "none";
+                    }, 6000);
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
